@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+.Python
+venv/
+env/
+
+# Django
+*.log
+db.sqlite3
+media/
+
+# Docker
+.env
+
+# NLTK data
+nltk_data/
+
+# Model caches
+.cache/
+.transformers_cache/
+
+# IDE
+.vscode/
+.idea/
+*.swp

@@ -1,0 +1,11 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+fastapi
+uvicorn
+pydantic
+transformers[torch]
+sentence-transformers
+nltk
+torch==2.9.1
+protobuf>=3.20.0,<5.0.0
+tiktoken
+sentencepiece

@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Results - Hybrid Summarizer</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      animation: fadeIn 0.5s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .header {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      padding: 30px 40px;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #333;
+      font-size: 28px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .filename {
+      color: #667eea;
+      font-weight: 600;
+      word-break: break-all;
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 25px;
+      margin-bottom: 30px;
+    }
+
+    .result-card {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .result-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+    }
+
+    .card-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 20px;
+      color: white;
+    }
+
+    .card-header h2 {
+      font-size: 20px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-subtitle {
+      font-size: 13px;
+      opacity: 0.9;
+      margin-top: 5px;
+    }
+
+    .card-content {
+      padding: 25px;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+
+    .card-content::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .card-content::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 10px;
+    }
+
+    .card-content::-webkit-scrollbar-thumb {
+      background: #667eea;
+      border-radius: 10px;
+    }
+
+    .card-content::-webkit-scrollbar-thumb:hover {
+      background: #764ba2;
+    }
+
+    pre {
+      background: #f8f9ff;
+      border-left: 4px solid #667eea;
+      padding: 20px;
+      border-radius: 10px;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #333;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      margin: 0;
+    }
+
+    .back-button {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+      padding: 20px;
+      text-align: center;
+    }
+
+    .back-button a {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      text-decoration: none;
+      padding: 15px 40px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .back-button a:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .back-button a:active {
+      transform: translateY(0);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      margin-left: 10px;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: #666;
+      font-style: italic;
+      padding: 40px;
+    }
+
+    @media (max-width: 768px) {
+      .results-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .header {
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 22px;
+        flex-direction: column;
+      }
+
+      .card-content {
+        padding: 20px;
+        max-height: 300px;
+      }
+
+      pre {
+        font-size: 13px;
+        padding: 15px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 20px 10px;
+      }
+
+      .header, .result-card, .back-button {
+        border-radius: 15px;
+      }
+
+      .back-button a {
+        padding: 12px 30px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header Section -->
+    <div class="header">
+      <h1>
+        <span>📊 Analysis Results</span>
+      </h1>
+      <p style="color: #666; margin-top: 10px;">
+        File: <span class="filename">{{ filename }}</span>
+      </p>
+    </div>
+
+    <!-- Results Grid -->
+    <div class="results-grid">
+      <!-- CNN Card -->
+      <div class="result-card">
+        <div class="card-header">
+          <h2>
+            🔍 CNN Analysis
+            <span class="badge">Keywords</span>
+          </h2>
+          <div class="card-subtitle">Pattern Recognition & Key Terms</div>
+        </div>
+        <div class="card-content">
+          {% if cnn %}
+            <pre>{{ cnn }}</pre>
+          {% else %}
+            <div class="empty-state">No CNN data available</div>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- RNN Card -->
+      <div class="result-card">
+        <div class="card-header">
+          <h2>
+            🧠 RNN Analysis
+            <span class="badge">Embedding</span>
+          </h2>
+          <div class="card-subtitle">Context-Aware Summary</div>
+        </div>
+        <div class="card-content">
+          {% if rnn %}
+            <pre>{{ rnn }}</pre>
+          {% else %}
+            <div class="empty-state">No RNN data available</div>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- BERT Card -->
+      <div class="result-card">
+        <div class="card-header">
+          <h2>
+            ⚡ BERT Analysis
+            <span class="badge">Transformer</span>
+          </h2>
+          <div class="card-subtitle">Advanced Language Understanding</div>
+        </div>
+        <div class="card-content">
+          {% if bert %}
+            <pre>{{ bert }}</pre>
+          {% else %}
+            <div class="empty-state">No BERT data available</div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Back Button -->
+    <div class="back-button">
+      <a href="/">
+        ← Back to Upload
+      </a>
+    </div>
+  </div>
+</body>
+</html>
